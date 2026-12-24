@@ -572,6 +572,32 @@
   .navov .langsw span,.bk-bar .langsw span{opacity:1}
   .pdf-brand,.pdf-pages .pg-end{color:#6f5742}
   .pdf-pages img{box-shadow:0 4px 18px rgba(90,74,61,.18)}
+  /* ---------- 24.12.2026: DOKUNMA ALANLARI + KISA EKRANDA YAN MENÜ ---------- */
+  .langsw span{position:relative;min-width:44px;text-align:center}
+  .langsw span::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .sf-links{gap:2px 14px}
+  .sf-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+  .sf-bottom{align-items:center;gap:4px 28px}
+  .sf-legal{gap:0 14px}
+  .sf-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border-bottom:0}
+  .sf-legal a:hover{text-decoration:underline;text-underline-offset:4px}
+  .maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;margin-bottom:-10px}
+  .clist a:not([hidden]){display:inline-flex;align-items:center;min-height:44px}
+  .navov nav a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px}
+  @media(max-height:760px),(max-width:600px){
+    .navov{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:84px 20px calc(clamp(18px,6vh,54px) + env(safe-area-inset-bottom))}
+    .navov nav{margin:auto 0;gap:clamp(2px,1.6vh,14px)}
+    .navov nav a{font-size:clamp(1.5rem,min(4.6vh,7vw),2.1rem)}
+    .navov:lang(de) nav a{font-size:clamp(1.3rem,min(4.6vh,6vw),2.1rem);letter-spacing:.07em}
+    .navov .nav-lang{position:static;transform:none;margin:14px 0 clamp(12px,3vh,26px);flex:none}
+    .navov .nslogan{position:static;font-size:clamp(1.4rem,4.4vh,2rem);flex:none}
+  }
+  @media(max-height:480px) and (orientation:landscape){
+    .navov{padding-top:76px;padding-bottom:14px}
+    .navov nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 34px}
+    .navov nav a{font-size:1.5rem}
+    .navov .nav-lang{margin:8px 0}
+  }
 </style>
 </head>
 <body>
@@ -987,7 +1013,7 @@ const legalov=document.getElementById('legalov'), legalbody=document.getElementB
 let lastLegal=null;
 function legalTrim(k){ if(k==='cookie'&&!BOOKING_API&&!SITE.sirket_unvani){ const P=legalbody.querySelectorAll('p'),l=P[P.length-1]; if(l&&/KVKK/.test(l.textContent)) l.remove(); } }
 function openLegal(k){lastLegal=k; legalbody.innerHTML=legalFill((LEGAL[LANG]||LEGAL.tr)[k]); legalTrim(k); legalbody.scrollTop=0; legalov.classList.add('on'); document.body.style.overflow='hidden';}
-function closeLegal(){legalov.classList.remove('on'); document.body.style.overflow=''; lastLegal=null;}
+function closeLegal(){legalov.classList.remove('on'); document.body.style.overflow=bkEl.classList.contains('on')?'hidden':''; lastLegal=null;}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]'); if(a){e.preventDefault(); openLegal(a.dataset.legal);}});
 document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('[data-legal]'); if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); openLegal(a.dataset.legal);}});
 document.getElementById('legalx').addEventListener('click',closeLegal);
@@ -1372,6 +1398,40 @@ if(location.hash==='#rezervasyon')setTimeout(openBooking,300);
 
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeMenu();closeLegal();closeBooking();}});
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* Telefonun geri tuşu: siteden çıkmak yerine açık pencereyi kapatır, rezervasyonda bir önceki adıma döner */
+(function(){
+  const on=el=>el.classList.contains('on'),cur=()=>(history.state&&history.state.koru)||0;
+  const depth=()=>(on(navov)?1:0)+(on(pdfov)?1:0)+(on(legalov)?1:0)+(on(bkEl)?(bk.view==='flow'?bk.step:bk.view==='fallback'?bk.step+1:1):0);
+  const closeTop=()=>{
+    if(on(legalov))return closeLegal();
+    if(on(pdfov))return closeMenu();
+    if(on(bkEl)){
+      if(!bk.sending&&bk.view==='fallback'){bk.view='flow';bk.err='';return bkRender();}
+      if(!bk.sending&&bk.view==='flow'&&bk.step>1)return bkGo(bk.step-1);
+      return closeBooking();
+    }
+    closeNav();
+  };
+  let busy=false,tm;
+  const back=n=>{busy=true;history.go(-n);};
+  const sync=()=>{
+    if(busy)return;
+    const want=depth();let c=cur();
+    if(want<c)return back(c-want);
+    try{while(c<want)history.pushState({koru:++c},'');}catch(e){}
+  };
+  const later=()=>{clearTimeout(tm);tm=setTimeout(sync,0);};
+  if(cur())try{history.replaceState(null,'');}catch(e){}
+  addEventListener('popstate',()=>{
+    if(busy){busy=false;return later();}
+    const target=cur();let guard=9;
+    while(depth()>target&&guard--)closeTop();
+    later();
+  });
+  const mo=new MutationObserver(later);
+  [navov,pdfov,legalov,bkEl].forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
+  mo.observe(bkIn,{childList:true});
+})();
 applyLang(LANG);
 if(BOOKING_API) bkLoadCfg();   // iletişim bilgilerini E-Tablo'daki Ayarlar'dan al
 rzOpenFromLink().then(on=>{if(!on)fbOpenFromLink();});   // e-postadaki "Geliyorum / İptal" ya da "Değerlendir" bağlantısı
