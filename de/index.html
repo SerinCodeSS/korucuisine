@@ -3,6 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3E9DC">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="apple-mobile-web-app-title" content="Koru&amp;Cuisine">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 
@@ -238,8 +241,9 @@
     --gold:#947555; --terra:#C78B67; --olive:#7E664E; --coffee:#5B4B3E;
     --ink:#3a2c23;
   }
+  :root{color-scheme:only light}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:"Jost",system-ui,sans-serif;background:var(--cream-l);color:var(--coffee);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
@@ -255,7 +259,7 @@
   .btn-line:hover{background:var(--coffee);color:var(--cream-l)}
 
   /* ---------- HERO ---------- */
-  .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--maroon)}
+  .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--maroon)}
   .hslide{position:absolute;inset:0;background-position:center 62% !important;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center}
   .hslide.on{opacity:1}
   .hero::after{content:"";position:absolute;inset:0;z-index:2;
@@ -393,7 +397,7 @@
   .sf-legal{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center}
   .sf-legal a{color:#c9ac98;cursor:pointer;border-bottom:1px solid transparent;transition:.2s}
   .sf-legal a:hover{color:var(--cream);border-color:rgba(239,218,201,.5)}
-  .legalov{position:fixed;inset:0;z-index:110;background:rgba(58,44,35,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .legalov{position:fixed;inset:0;z-index:110;background:rgba(58,44,35,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
   .legalov.on{opacity:1;pointer-events:auto}
   .legal-card{background:var(--cream-l);color:var(--ink);width:min(760px,100%);max-height:92svh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .35s ease}
   .legalov.on .legal-card{transform:none}
@@ -414,7 +418,7 @@
   .lg-table th,.lg-table td{border-bottom:1px solid rgba(91,75,62,.18);padding:9px 8px;text-align:left;vertical-align:top}
   .lg-table th{font-weight:600;color:#43342a}
   .lg-table td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;white-space:nowrap}
-  .cbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:560px;margin:0 auto;background:rgba(90,74,61,.94);backdrop-filter:blur(8px);color:var(--cream);border:1px solid rgba(239,218,201,.2);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;font-size:.84rem;line-height:1.5;font-weight:300;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s ease}
+  .cbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:560px;margin:0 auto;background:rgba(90,74,61,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);border:1px solid rgba(239,218,201,.2);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;font-size:.84rem;line-height:1.5;font-weight:300;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s ease}
   .cbar.on{transform:none}
   body[style*="overflow: hidden"] .toast.on{opacity:0;visibility:hidden}
   body[style*="overflow: hidden"] .cbar.on{transform:translateY(140%)} /* menü/rezervasyon/menü açıkken çerez bandı gizlenir */
