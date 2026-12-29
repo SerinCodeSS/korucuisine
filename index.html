@@ -12,6 +12,7 @@
 
 
 <title>Koru&amp;Cuisine | İzmir Balçova’da Odun Ateşinde Ege Mutfağı</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <meta name="description" content="Koru&amp;Cuisine, İzmir Balçova’da Ege’nin mevsim ürünlerini odun ateşinde pişiren restoran. Menüyü inceleyin, adres ve çalışma saatlerine ulaşın.">
 <link rel="canonical" href="https://korucuisine.com.tr/">
 <link rel="alternate" hreflang="tr" href="https://korucuisine.com.tr/">
@@ -1101,16 +1102,27 @@ function bkLeft(time,area){if(!bk.avail)return 999;const t=bk.avail[time];if(!t)
 function bkPast(time,meal){if(bk.date!==bkToday())return false;let v=bkMin(time);const first=bkMin(meal.slots[0]);if(v<first)v+=1440;return v<bkNowMin()+(bk.cfg.leadMin||0);}
 
 function siteFromCfg(j){ if(j&&j.ok&&j.config&&j.config.site){ Object.keys(j.config.site).forEach(k=>{ const v=j.config.site[k]; if(v&&!/^\[.*\]$/.test(String(v).trim())) SITE[k]=v; }); applySite(); } }
-async function bkLoadCfg(){
-  if(bk.cfgLoaded||!BOOKING_API)return;
-  try{const r=await fetch(BOOKING_API+'?action=config');const j=await r.json();siteFromCfg(j);if(j.ok&&j.config){bk.cfg=Object.assign({},BK_DEFAULT,j.config);bk.cfgLoaded=true;bkRender();}}catch(e){}
+const bkGet=q=>fetch(BOOKING_API+'?action='+q).then(r=>r.json());
+let bkStart=null;   // site açılırken bir kez: ayarlar + bütün günlerin boş yerleri
+function bkLoadCfg(){
+  if(!BOOKING_API)return Promise.resolve();
+  if(bkStart)return bkStart;
+  return bkStart=bkGet('start').then(j=>j.ok?j:bkGet('config')).then(j=>{
+    if(!j.ok||!j.config)throw 0;
+    siteFromCfg(j);bk.cfg=Object.assign({},BK_DEFAULT,j.config);bk.cfgLoaded=true;
+    if(j.full){bk.full=j.full;bk.days=j.days||{};bk.at=Date.now();}
+    if(bk.view!=='flow'||bk.step<3)bkRender();
+  }).catch(()=>{bkStart=null;});
 }
-async function bkLoadAvail(){
-  bk.avail=null;bk.availFor=bk.date;
+async function bkLoadAvail(fresh){
+  const d=bk.availFor=bk.date;bk.avail=null;bk.loading=false;
   if(!BOOKING_API)return;
-  bk.loading=true;bkRender();
-  try{const r=await fetch(BOOKING_API+'?action=avail&date='+encodeURIComponent(bk.date));const j=await r.json();if(j.ok&&bk.availFor===j.date)bk.avail=j.slots;}catch(e){}
-  bk.loading=false;bkRender();
+  const put=s=>{if(bk.availFor!==d)return;const same=JSON.stringify(s)===JSON.stringify(bk.avail);bk.avail=s;bk.loading=false;if(!same&&(bk.step===2||bk.step===3))bkRender();};
+  if(!fresh&&!bk.full&&bkStart){bk.loading=true;bkRender();await bkStart;}
+  if(!fresh&&bk.full){put(bk.days[d]||bk.full);if(Date.now()-bk.at<6e4)return;}   // 1 dakikadan eskiyse arkada tazele
+  else{bk.loading=true;bkRender();}
+  try{const j=await bkGet('avail&date='+encodeURIComponent(d));if(j.ok){if(bk.days)bk.days[d]=j.slots;put(j.slots);}}catch(e){}
+  if(bk.availFor===d&&bk.loading){bk.loading=false;bkRender();}
 }
 let tsLoaded=false;
 function bkTurnstile(){
@@ -1413,7 +1425,7 @@ bkIn.addEventListener('submit',async e=>{
     const r=await fetch(BOOKING_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',data:data,turnstile:bk.ts})});
     const j=await r.json();bk.sending=false;
     if(j.ok){bk.ref=j.id;bk.wlDone=!!j.waitlisted;bk.view='done';if(j.askFeedback)bk.fb={ref:j.askFeedback.ref,date:j.askFeedback.date,std:false,state:'ask',rating:0,comment:''};bkRender();bkScroll.scrollTop=0;return;}
-    if(j.error==='full'){bk.err=x.err_full+' '+x.wl_full_p;bk.time=null;bk.area=null;bk.guests=null;bk.step=2;bkLoadAvail();bkRender();return;}
+    if(j.error==='full'){bk.err=x.err_full+' '+x.wl_full_p;bk.time=null;bk.area=null;bk.guests=null;bk.step=2;bkLoadAvail(true);return;}
     bk.err=j.error==='rate_limited'?x.err_rate:j.error==='bot_check'?x.err_bot:x.err_gen;
     if(j.error==='bot_check'){bk.ts='';const el=document.getElementById('ts');if(el)delete el.dataset.done;bkRender();return;}
     bk.view='fallback';bkRender();bkScroll.scrollTop=0;
