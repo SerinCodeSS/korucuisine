@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="de"><head>
+<html lang="de" class="ust-koyu"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3E9DC">
+<meta name="theme-color" content="#2E231B">
+<script>(function(){var u=navigator.userAgent,v=/Version\/(\d+)/.exec(u);if(/iPhone/.test(u)&&v&&+v[1]>=26&&!navigator.standalone)document.documentElement.classList.add("uzat")})()</script>
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <meta name="apple-mobile-web-app-title" content="Koru&amp;Cuisine">
@@ -28,9 +29,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Koru&amp;Cuisine">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://korucuisine.com.tr/#restaurant", "name": "Koru&Cuisine", "alternateName": ["Koru Cuisine", "Koru Restaurant"], "url": "https://korucuisine.com.tr/", "logo": "https://korucuisine.com.tr/img/favicon-180.png", "image": ["https://korucuisine.com.tr/img/og.jpg", "https://korucuisine.com.tr/img/slide-1.jpg", "https://korucuisine.com.tr/img/slide-2.jpg", "https://korucuisine.com.tr/img/slide-3.jpg"], "description": "Koru&Cuisine ist ein Restaurant in Balçova, İzmir: saisonale Zutaten der Ägäis, über Holzfeuer gegart. Speisekarte, Adresse und Öffnungszeiten.", "servesCuisine": ["Ägäisch", "Türkisch"], "hasMenu": "https://korucuisine.com.tr/menu/koru-menu.pdf", "address": {"@type": "PostalAddress", "streetAddress": "Teleferik Mahallesi, Ejder Sokak No: 41", "addressLocality": "Balçova", "addressRegion": "İzmir", "addressCountry": "TR"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Teleferik+Mahallesi+Ejder+Sokak+No%3A41+Bal%C3%A7ova+%C4%B0zmir"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://korucuisine.com.tr/#restaurant", "name": "Koru&Cuisine", "alternateName": ["Koru Cuisine", "Koru Restaurant"], "url": "https://korucuisine.com.tr/", "logo": "https://korucuisine.com.tr/img/favicon-180.png", "image": ["https://korucuisine.com.tr/img/og.jpg", "https://korucuisine.com.tr/img/slide-2.jpg", "https://korucuisine.com.tr/img/slide-1.jpg", "https://korucuisine.com.tr/img/slide-3.jpg"], "description": "Koru&Cuisine ist ein Restaurant in Balçova, İzmir: saisonale Zutaten der Ägäis, über Holzfeuer gegart. Speisekarte, Adresse und Öffnungszeiten.", "servesCuisine": ["Ägäisch", "Türkisch"], "hasMenu": "https://korucuisine.com.tr/menu/koru-menu.pdf", "address": {"@type": "PostalAddress", "streetAddress": "Teleferik Mahallesi, Ejder Sokak No: 41", "addressLocality": "Balçova", "addressRegion": "İzmir", "addressCountry": "TR"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Teleferik+Mahallesi+Ejder+Sokak+No%3A41+Bal%C3%A7ova+%C4%B0zmir"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Koru&Cuisine", "alternateName": "Koru Cuisine", "url": "https://korucuisine.com.tr/"}</script>
-<link rel="preload" as="image" href="../img/slide-1.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="../img/slide-2.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../img/favicon-180.png">
@@ -251,6 +252,11 @@
   .script{font-family:"Dancing Script",cursive}
   .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 26px}
 
+  @media(max-width:600px) and (orientation:portrait){html.uzat{--pay:64px}
+    html.uzat .hero{height:calc(100svh + var(--pay));scroll-margin-top:calc(var(--pay) * -1)}
+    html.uzat .hero .burger{top:calc(22px + var(--pay))}html.uzat .hero>.langsw{top:calc(26px + var(--pay))}
+    html.uzat .hero .hero-center{top:var(--pay)}
+    html.uzat .hero .hero-ov{background:linear-gradient(rgba(46,35,27,.92) 0,rgba(46,35,27,.46) 20px,rgba(46,35,27,.2) 64px,rgba(46,35,27,0) 130px),rgba(246,238,227,.10)}}
   /* buttons */
   .btn{display:inline-flex;align-items:center;gap:9px;font-family:"Jost",sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:1.05em 2.4em;cursor:pointer;border:1px solid currentColor;background:transparent;transition:.28s;border-radius:1px}
   .btn-fill{background:var(--cream);border-color:var(--cream);color:var(--maroon)}
@@ -266,6 +272,9 @@
     background:linear-gradient(rgba(90,74,61,.12),rgba(90,74,61,.04) 35%,rgba(90,74,61,.30)),
     radial-gradient(120% 78% at 50% 46%,rgba(0,0,0,.24),transparent 55%);}
   .hero-ov{position:absolute;inset:0;z-index:2;background:rgba(246,238,227,.10)}
+  /* ekranın üst şeridi fotoğrafa karışır */
+  html.ust-koyu,html.ust-koyu body{background-color:#2E231B}
+  @media(max-width:900px){.hero-ov{background:linear-gradient(#2E231B 0,rgba(46,35,27,.72) 34px,rgba(46,35,27,.34) 84px,rgba(46,35,27,0) 170px),rgba(246,238,227,.10)}}
   .burger{position:absolute;top:calc(22px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));z-index:6;width:52px;height:52px;border:1px solid rgba(239,218,201,.32);border-radius:10px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
   .burger:hover{background:rgba(255,255,255,.16)}
   .burger span{width:22px;height:2px;background:var(--cream);border-radius:2px}
@@ -545,6 +554,8 @@
 
   .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
   .rv.in{opacity:1;transform:none}
+  .navov,.pdfov,.bk,.legalov{visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+  .navov.on,.pdfov.on,.bk.on,.legalov.on{visibility:visible;transition:opacity .35s ease,visibility 0s}
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hslide{transition:none}}
 
   /* ---------- AÇIK TEMA (24.12.2026): krem / kum / pembe zemin, koyu kahve yazı ---------- */
@@ -608,8 +619,8 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hslide on" style="background-image:url('../img/slide-1.webp')"></div>
-  <div class="hslide" style="background-image:url('../img/slide-2.webp')"></div>
+  <div class="hslide on" style="background-image:url('../img/slide-2.webp')"></div>
+  <div class="hslide" style="background-image:url('../img/slide-1.webp')"></div>
   <div class="hslide" style="background-image:url('../img/slide-3.webp')"></div>
   <div class="hero-ov"></div>
   <button class="burger" id="burger" aria-label="Menüyü aç" data-i18n-aria="a_menu"><span></span><span></span><span></span></button>
@@ -1003,8 +1014,17 @@ document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()
 
 /* back to top */
 const totop=document.getElementById('totop');
+/* üst şerit: fotoğraftayken koyu, içerikte ya da açık pencerede krem */
+(function(){const R=document.documentElement,H=document.querySelector('.hero'),M=document.querySelector('meta[name="theme-color"]');let d=null;
+  const f=()=>{const v=scrollY<H.offsetHeight-60&&!document.querySelector('.navov.on,.pdfov.on,.bk.on');if(v===d)return;d=v;R.classList.toggle('ust-koyu',v);M.content=v?'#2E231B':'#F3E9DC';};
+  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('pageshow',f);
+  const O=new MutationObserver(f);document.querySelectorAll('.navov,.pdfov,.bk').forEach(e=>O.observe(e,{attributes:true,attributeFilter:['class']}));f();
+  /* fotoğrafın uzayan payı saatin arkasında kalsın */
+  const P=()=>R.classList.contains('uzat')?parseInt(getComputedStyle(R).getPropertyValue('--pay'))||0:0,go=b=>{const p=P();if(p&&scrollY<p)scrollTo({top:p,behavior:b});};
+  go('instant');addEventListener('load',()=>go('instant'));addEventListener('pageshow',()=>go('instant'));addEventListener('orientationchange',()=>setTimeout(()=>go('instant'),300));addEventListener('scrollend',()=>go('smooth'));
+  window.koruUst=P;})();
 addEventListener('scroll',()=>{totop.classList.toggle('on',scrollY>700&&scrollY+innerHeight<document.documentElement.scrollHeight-150);});
-totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+totop.addEventListener('click',()=>scrollTo({top:koruUst(),behavior:'smooth'}));
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
